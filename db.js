@@ -113,6 +113,9 @@ const db = {
           id SERIAL PRIMARY KEY,
           reg_num VARCHAR(255) UNIQUE NOT NULL,
           password VARCHAR(255) NOT NULL,
+          name VARCHAR(255),
+          phone VARCHAR(255),
+          role VARCHAR(255) DEFAULT 'Student',
           created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         );
       `);
@@ -124,6 +127,7 @@ const db = {
           password VARCHAR(255) NOT NULL,
           name VARCHAR(255),
           email VARCHAR(255),
+          phone VARCHAR(255),
           created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         );
       `);
@@ -134,6 +138,8 @@ const db = {
           user_type VARCHAR(255) NOT NULL,
           user_id INTEGER,
           reg_num VARCHAR(255),
+          name VARCHAR(255),
+          phone VARCHAR(255),
           category VARCHAR(255) DEFAULT 'General Health',
           priority VARCHAR(255) DEFAULT 'Normal',
           location VARCHAR(255),
@@ -162,10 +168,24 @@ const db = {
         );
       `);
 
+      // Safe column additions for existing Postgres databases
+      const safeAlters = [
+        "ALTER TABLE users ADD COLUMN IF NOT EXISTS name VARCHAR(255)",
+        "ALTER TABLE users ADD COLUMN IF NOT EXISTS phone VARCHAR(255)",
+        "ALTER TABLE users ADD COLUMN IF NOT EXISTS role VARCHAR(255) DEFAULT 'Student'",
+        "ALTER TABLE complaints ADD COLUMN IF NOT EXISTS name VARCHAR(255)",
+        "ALTER TABLE complaints ADD COLUMN IF NOT EXISTS phone VARCHAR(255)"
+      ];
+
+      for (const q of safeAlters) {
+        try { await pool.query(q); } catch (e) {}
+      }
+
       console.log('PostgreSQL database schema initialized.');
     } catch (err) {
       console.error('Error initializing PostgreSQL schema:', err.message);
     }
+
   }
 };
 

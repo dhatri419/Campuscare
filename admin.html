@@ -427,6 +427,8 @@
 
       if (searchTerm) {
         filtered = filtered.filter(c => 
+          (c.name && c.name.toLowerCase().includes(searchTerm)) ||
+          (c.phone && c.phone.toLowerCase().includes(searchTerm)) ||
           (c.reg_num && c.reg_num.toLowerCase().includes(searchTerm)) ||
           (c.description && c.description.toLowerCase().includes(searchTerm)) ||
           (c.location && c.location.toLowerCase().includes(searchTerm)) ||
@@ -459,9 +461,27 @@
           ? `<span class="device-pill ${isMobile ? 'device-pill-mobile' : 'device-pill-desktop'}">${c.device_info}</span>`
           : '<span style="color:#94a3b8; font-size:0.8rem;">Browser Web</span>';
 
+        const userName = c.name || (c.reg_num === 'EMERGENCY-CALLER' ? 'Emergency Caller' : 'Campus Member');
+        const userReg = c.reg_num && c.reg_num !== 'EMERGENCY-CALLER' ? `ID: ${c.reg_num}` : 'SOS Caller';
+        let userPhoneHtml = '';
+        if (c.phone && c.phone !== 'N/A') {
+          userPhoneHtml = `<br/><a href="tel:${c.phone}" style="color: #0284c7; text-decoration: underline; font-weight: 600; font-size: 0.82rem;">📞 ${c.phone}</a>`;
+        } else if (c.description && c.description.includes('Contact:')) {
+          const extractedPhone = c.description.split('Contact:')[1].trim();
+          userPhoneHtml = `<br/><a href="tel:${extractedPhone}" style="color: #0284c7; text-decoration: underline; font-weight: 600; font-size: 0.82rem;">📞 ${extractedPhone}</a>`;
+        }
+
+        const userCellHtml = `
+          <div>
+            <strong style="color: var(--navy-deep); font-size: 0.95rem; display: block;">👤 ${userName}</strong>
+            <small style="color: var(--text-secondary); font-size: 0.8rem; font-weight: 600;">${userReg}</small>
+            ${userPhoneHtml}
+          </div>
+        `;
+
         tr.innerHTML = `
           <td><strong>#${c.id}</strong></td>
-          <td><strong>${c.reg_num || 'Emergency Caller'}</strong></td>
+          <td>${userCellHtml}</td>
           <td>${prioBadge}</td>
           <td>${c.category || 'General'}</td>
           <td>📍 ${c.location || 'Campus'}${mapBtn}</td>
@@ -480,6 +500,7 @@
         tableBody.appendChild(tr);
       });
     }
+
 
     function renderActivityTable() {
       if (!activityTableBody) return;

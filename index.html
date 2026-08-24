@@ -166,10 +166,31 @@
               </button>
             </form>
 
-            <!-- Register Form (Only 2 Columns / Fields: Reg No & Password) -->
+            <!-- Register Form (Full Identity Details) -->
             <form id="registerForm" style="display: none;">
               <div class="form-field">
-                <label for="regNum">Registration Number *</label>
+                <label for="regFullName">Full Name *</label>
+                <input type="text" id="regFullName" name="name" class="form-input" placeholder="e.g. Rahul Sharma" required />
+                <p class="field-hint">Enter your full official name.</p>
+              </div>
+
+              <div class="form-field">
+                <label for="regPhone">Contact Phone Number *</label>
+                <input type="tel" id="regPhone" name="phone" class="form-input" placeholder="e.g. 9876543210" required />
+                <p class="field-hint">Used by medical team to contact you during emergency triage.</p>
+              </div>
+
+              <div class="form-field">
+                <label for="regRole">Campus Role *</label>
+                <select id="regRole" name="role" class="form-input" style="background-color: #ffffff; color: var(--navy-deep);">
+                  <option value="Student">Student</option>
+                  <option value="Faculty">Faculty Member</option>
+                  <option value="Staff">Campus Staff</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="regNum">Registration / ID Number *</label>
                 <input type="text" id="regNum" name="reg_num" class="form-input" placeholder="e.g. 2024101" required pattern="[0-9]+" />
                 <p class="field-hint">Your official college identification number (numbers only).</p>
               </div>
@@ -181,9 +202,10 @@
               </div>
 
               <button type="submit" class="btn-primary-action" style="background: linear-gradient(135deg, #00b4d8 0%, #0077b6 100%);">
-                Register Account (2 Steps) →
+                Register Account & Create Profile →
               </button>
             </form>
+
           </div>
 
           <!-- 2. LOGGED-IN COMPLAINT & GRIEVANCE BOX (After Login) -->
@@ -553,6 +575,16 @@
 
       <form id="emergency108Form">
         <div class="form-field">
+          <label for="emerName">Caller / Patient Full Name *</label>
+          <input type="text" id="emerName" name="name" class="form-input" placeholder="e.g. Rahul Sharma" required />
+        </div>
+
+        <div class="form-field">
+          <label for="emerContact">Caller Phone / Contact Number *</label>
+          <input type="tel" id="emerContact" name="contact" class="form-input" placeholder="e.g. 9876543210 (required for rescue callback)" required />
+        </div>
+
+        <div class="form-field">
           <label for="emerLocation">Exact Campus Location / Room No. *</label>
           <input type="text" id="emerLocation" name="location" class="form-input" placeholder="e.g. Block B 3rd Floor / Main Canteen / Library" required />
           
@@ -564,11 +596,6 @@
         </div>
 
         <div class="form-field">
-          <label for="emerContact">Caller Phone / Contact (Optional)</label>
-          <input type="text" id="emerContact" name="contact" class="form-input" placeholder="e.g. 9876543210 (so rescue team can call back)" />
-        </div>
-
-        <div class="form-field">
           <label for="emerDescription">Emergency Medical Details *</label>
           <textarea id="emerDescription" name="description" class="form-input" rows="3" placeholder="Describe critical condition (e.g. unconscious student, severe bleeding, breathing seizure)..." required></textarea>
         </div>
@@ -577,6 +604,7 @@
           🚨 DISPATCH AMBULANCE NOW
         </button>
       </form>
+
     </div>
   </dialog>
 

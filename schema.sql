@@ -1,10 +1,13 @@
 -- Schema for CampusCare PostgreSQL Database (Neon / Vercel)
 
--- 1. Users Table (Student / Faculty authentication)
+-- 1. Users Table (Student / Faculty / Staff authentication with full personal details)
 CREATE TABLE IF NOT EXISTS users (
   id SERIAL PRIMARY KEY,
   reg_num VARCHAR(255) UNIQUE NOT NULL,
   password VARCHAR(255) NOT NULL,
+  name VARCHAR(255),
+  phone VARCHAR(255),
+  role VARCHAR(255) DEFAULT 'Student',
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -15,15 +18,18 @@ CREATE TABLE IF NOT EXISTS students (
   password VARCHAR(255) NOT NULL,
   name VARCHAR(255),
   email VARCHAR(255),
+  phone VARCHAR(255),
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- 3. Complaints Table (Grievances, Symptoms, Emergency SOS, Live GPS)
+-- 3. Complaints Table (Grievances, Symptoms, Emergency SOS, Live GPS, Full Caller Contact Info)
 CREATE TABLE IF NOT EXISTS complaints (
   id SERIAL PRIMARY KEY,
   user_type VARCHAR(255) NOT NULL,
   user_id INTEGER,
   reg_num VARCHAR(255),
+  name VARCHAR(255),
+  phone VARCHAR(255),
   category VARCHAR(255) DEFAULT 'General Health',
   priority VARCHAR(255) DEFAULT 'Normal',
   location VARCHAR(255),

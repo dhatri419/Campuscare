@@ -110,7 +110,7 @@ function parseDeviceInfo(req) {
 
 // Register
 app.post(['/api/auth/register', '/api/student/register', '/api/faculty/register'], (req, res) => {
-  const { reg_num, password } = req.body;
+  const { reg_num, password, name, phone, role } = req.body;
 
   if (!reg_num || !password) {
     return res.status(400).json({ error: 'Registration number and password are required.' });
@@ -122,10 +122,13 @@ app.post(['/api/auth/register', '/api/student/register', '/api/faculty/register'
 
   const cleanReg = String(reg_num).trim();
   const cleanPass = String(password).trim();
+  const cleanName = name ? String(name).trim() : 'Campus Member';
+  const cleanPhone = phone ? String(phone).trim() : 'N/A';
+  const cleanRole = role ? String(role).trim() : 'Student';
   const dev = parseDeviceInfo(req);
 
-  const stmt = db.prepare('INSERT INTO users (reg_num, password) VALUES (?, ?)');
-  stmt.run(cleanReg, cleanPass, function (err) {
+  const stmt = db.prepare('INSERT INTO users (reg_num, password, name, phone, role) VALUES (?, ?, ?, ?, ?)');
+  stmt.run(cleanReg, cleanPass, cleanName, cleanPhone, cleanRole, function (err) {
     if (err) {
       if (err.message.includes('UNIQUE')) {
         return res.status(400).json({ error: 'This Registration Number is already registered. Please login.' });
@@ -156,14 +159,14 @@ app.post(['/api/auth/login', '/api/student/login', '/api/faculty/login'], (req, 
   const cleanPass = String(password).trim();
   const dev = parseDeviceInfo(req);
 
-  const stmt = db.prepare('SELECT id, reg_num, created_at FROM users WHERE reg_num = ? AND password = ?');
+  const stmt = db.prepare('SELECT id, reg_num, name, phone, role, created_at FROM users WHERE reg_num = ? AND password = ?');
   stmt.get(cleanReg, cleanPass, (err, row) => {
     if (err) return res.status(500).json({ error: err.message });
     if (!row) {
       return res.status(401).json({ error: 'Invalid Registration Number or Password. Please check and try again.' });
     }
 
-    // Log Login Activity with exact device & IP in SQLite
+    // Log Login Activity with exact device & IP in DB
     db.run(
       `INSERT INTO login_activity (reg_num, action, device_type, browser, ip_address, user_agent, status, timestamp, last_active)
        VALUES (?, 'Logged In', ?, ?, ?, ?, 'Active', datetime('now'), datetime('now'))`,
@@ -207,7 +210,7 @@ app.post('/api/auth/logout', (req, res) => {
 
 // Submit Authenticated Complaint
 app.post('/api/complaints/submit', (req, res) => {
-  const { user_id, reg_num, category, priority, location, gps_coords, maps_link, description } = req.body;
+  const { user_id, reg_num, name, phone, category, priority, location, gps_coords, maps_link, description } = req.body;
 
   if (!description || !description.trim()) {
     return res.status(400).json({ error: 'Please describe the health complaint or symptoms.' });
@@ -218,14 +221,16 @@ app.post('/api/complaints/submit', (req, res) => {
   const dev = parseDeviceInfo(req);
 
   const stmt = db.prepare(`
-    INSERT INTO complaints (user_type, user_id, reg_num, category, priority, location, gps_coords, maps_link, device_info, description, emergency, status, timestamp)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'))
+    INSERT INTO complaints (user_type, user_id, reg_num, name, phone, category, priority, location, gps_coords, maps_link, device_info, description, emergency, status, timestamp)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'))
   `);
 
   stmt.run(
     'Campus Member',
     user_id || null,
     reg_num || 'Anonymous',
+    name || 'Campus Member',
+    phone || 'N/A',
     category || 'General Health Issue',
     validPriority,
     location || 'Campus Premises',
@@ -256,23 +261,27 @@ app.post('/api/complaints/submit', (req, res) => {
 
 // Emergency SOS (No registration needed + Device Tracked)
 app.post('/api/emergency/complaint', (req, res) => {
-  const { description, location, gps_coords, maps_link, contact } = req.body;
+  const { name, contact, description, location, gps_coords, maps_link } = req.body;
 
   if (!description || !description.trim()) {
     return res.status(400).json({ error: 'Emergency medical details are required.' });
   }
 
   const dev = parseDeviceInfo(req);
-  const detailedDesc = `[EMERGENCY SOS] ${description.trim()}${contact ? ` | Contact: ${contact}` : ''}`;
+  const callerName = name ? String(name).trim() : 'Emergency Caller';
+  const callerPhone = contact ? String(contact).trim() : 'N/A';
+  const detailedDesc = `[EMERGENCY SOS] ${description.trim()}${callerPhone ? ` | Contact: ${callerPhone}` : ''}`;
 
   const stmt = db.prepare(`
-    INSERT INTO complaints (user_type, reg_num, category, priority, location, gps_coords, maps_link, device_info, description, emergency, status, timestamp)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'))
+    INSERT INTO complaints (user_type, reg_num, name, phone, category, priority, location, gps_coords, maps_link, device_info, description, emergency, status, timestamp)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'))
   `);
 
   stmt.run(
     'Emergency SOS',
     'EMERGENCY-CALLER',
+    callerName,
+    callerPhone,
     'Critical Emergency',
     'Critical',
     location || 'Live GPS Location Shared',
@@ -283,6 +292,24 @@ app.post('/api/emergency/complaint', (req, res) => {
     1,
     'Critical Alert Dispatched',
     function (err) {
+      if (err) return res.status(500).json({ error: err.message });
+
+      // Log Emergency in Activity feed
+      db.run(
+        `INSERT INTO login_activity (reg_num, action, device_type, browser, ip_address, user_agent, status, timestamp, last_active)
+         VALUES ('Emergency SOS', 'Triggered Emergency SOS', ?, ?, ?, ?, 'Critical Alert', datetime('now'), datetime('now'))`,
+        [dev.device_type, dev.browser, dev.ip_address, dev.user_agent]
+      );
+
+      res.json({
+        success: true,
+        complaintId: this.lastID,
+        message: '🚨 EMERGENCY ALERT DISPATCHED! Campus medical team has been alerted.'
+      });
+    }
+  );
+});
+
       if (err) return res.status(500).json({ error: err.message });
 
       // Log Emergency in Activity feed
@@ -447,7 +474,11 @@ app.get('/api/admin/users', (req, res) => {
     SELECT 
       u.id, 
       u.reg_num, 
+      u.name,
+      u.phone,
+      u.role,
       u.created_at,
+
       (SELECT COUNT(*) FROM complaints WHERE reg_num = u.reg_num) AS complaint_count,
       (SELECT timestamp FROM login_activity WHERE reg_num = u.reg_num ORDER BY timestamp DESC LIMIT 1) AS last_login,
       (SELECT device_type FROM login_activity WHERE reg_num = u.reg_num ORDER BY timestamp DESC LIMIT 1) AS last_device,

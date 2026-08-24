@@ -151,8 +151,9 @@ document.addEventListener('DOMContentLoaded', () => {
       submitBtn.disabled = true;
 
       const payload = {
-        location: formData.get('location'),
+        name: formData.get('name'),
         contact: formData.get('contact'),
+        location: formData.get('location'),
         description: formData.get('description'),
         gps_coords: formData.get('gps_coords'),
         maps_link: formData.get('maps_link')
@@ -174,8 +175,25 @@ document.addEventListener('DOMContentLoaded', () => {
           alert(result.error || 'Emergency alert logged.');
         }
       } catch (err) {
-        // Local fallback when opened directly via file:///
-        alert('🚨 108 EMERGENCY SOS LOGGED!\n\nLocation: ' + (payload.location || 'Campus') + '\nCampus first-responder team has been notified.');
+        // Local fallback when running offline
+        const localComplaints = JSON.parse(localStorage.getItem('my_complaints_EMERGENCY') || '[]');
+        const newEntry = {
+          id: Math.floor(Math.random() * 900) + 100,
+          reg_num: 'EMERGENCY-CALLER',
+          name: payload.name || 'Emergency Caller',
+          phone: payload.contact || 'N/A',
+          category: 'Critical Emergency',
+          priority: 'Critical',
+          location: payload.location,
+          maps_link: payload.maps_link,
+          description: `[EMERGENCY SOS] ${payload.description} | Contact: ${payload.contact}`,
+          status: 'Critical Alert Dispatched',
+          timestamp: new Date().toISOString()
+        };
+        localComplaints.unshift(newEntry);
+        localStorage.setItem('my_complaints_EMERGENCY', JSON.stringify(localComplaints));
+
+        alert(`🚨 108 EMERGENCY SOS LOGGED!\n\nCaller: ${payload.name || 'Caller'}\nPhone: ${payload.contact}\nLocation: ${payload.location || 'Campus'}\nCampus first-responder team has been notified.`);
         emergency108Form.reset();
         close108Modal();
       } finally {
@@ -183,6 +201,7 @@ document.addEventListener('DOMContentLoaded', () => {
         submitBtn.disabled = false;
       }
     });
+
   }
 
   // =========================================================================
@@ -253,10 +272,13 @@ document.addEventListener('DOMContentLoaded', () => {
     startHeartbeat(currentUser.reg_num);
   }
 
-  // Register Handler (Only 2 Fields)
+  // Register Handler (Full Identity Details)
   if (registerForm) {
     registerForm.addEventListener('submit', async (e) => {
       e.preventDefault();
+      const name = registerForm.elements['name'] ? registerForm.elements['name'].value.trim() : '';
+      const phone = registerForm.elements['phone'] ? registerForm.elements['phone'].value.trim() : '';
+      const role = registerForm.elements['role'] ? registerForm.elements['role'].value : 'Student';
       const reg_num = registerForm.elements['reg_num'].value.trim();
       const password = registerForm.elements['password'].value.trim();
 
@@ -264,11 +286,12 @@ document.addEventListener('DOMContentLoaded', () => {
         const res = await fetch('/api/auth/register', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ reg_num, password })
+          body: JSON.stringify({ reg_num, password, name, phone, role })
         });
         const result = await res.json();
         if (res.ok && result.success) {
-          alert('🎉 Registration successful!\n\nYour account has been created. Please log in with your Registration Number and Password.');
+          localStorage.setItem('user_' + reg_num, JSON.stringify({ reg_num, password, name, phone, role }));
+          alert('🎉 Registration successful!\n\nYour account profile has been created. Please log in with your Registration Number and Password.');
           registerForm.reset();
           tabLogin.click();
           loginForm.reset();
@@ -279,8 +302,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       } catch (err) {
         // Fallback for direct file:/// usage
-        localStorage.setItem('user_' + reg_num, JSON.stringify({ reg_num, password }));
-        alert('🎉 Registration successful!\n\nYour account has been created. Please log in with your Registration Number and Password.');
+        localStorage.setItem('user_' + reg_num, JSON.stringify({ reg_num, password, name, phone, role }));
+        alert('🎉 Registration successful!\n\nYour account profile has been created. Please log in with your Registration Number and Password.');
         registerForm.reset();
         tabLogin.click();
         loginForm.reset();
@@ -289,7 +312,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Login Handler (Only 2 Fields)
+  // Login Handler
   if (loginForm) {
     loginForm.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -314,13 +337,21 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       } catch (err) {
         // Local fallback for direct file:/// mode
-        currentUser = { id: 1, reg_num: reg_num };
+        const storedUser = JSON.parse(localStorage.getItem('user_' + reg_num) || '{}');
+        currentUser = {
+          id: 1,
+          reg_num: reg_num,
+          name: storedUser.name || 'Campus Member',
+          phone: storedUser.phone || 'N/A',
+          role: storedUser.role || 'Student'
+        };
         sessionStorage.setItem('campuscare_user', JSON.stringify(currentUser));
         loginForm.reset();
         updatePortalUI();
       }
     });
   }
+
 
   // Logout Handler (Clears all credentials, resets all forms, notifies backend, and brings view back to portal dashboard)
   if (logoutBtn) {
@@ -434,6 +465,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const payload = {
         user_id: currentUser.id,
         reg_num: currentUser.reg_num,
+        name: currentUser.name || 'Campus Member',
+        phone: currentUser.phone || 'N/A',
         priority: formData.get('priority') || 'Normal',
         category: formData.get('category'),
         location: formData.get('location'),
@@ -471,6 +504,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const newEntry = {
           id: Math.floor(Math.random() * 900) + 100,
           reg_num: currentUser.reg_num,
+          name: currentUser.name || 'Campus Member',
+          phone: currentUser.phone || 'N/A',
           category: payload.category,
           priority: payload.priority,
           location: payload.location,
@@ -481,6 +516,7 @@ document.addEventListener('DOMContentLoaded', () => {
         };
         localComplaints.unshift(newEntry);
         localStorage.setItem('my_complaints_' + currentUser.reg_num, JSON.stringify(localComplaints));
+
 
         alert(`✅ Grievance Ticket #${newEntry.id} logged successfully!\n\nNote: Active for 24 hours.`);
         complaintForm.reset();
