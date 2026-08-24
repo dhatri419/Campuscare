@@ -1,0 +1,4 @@
+node_modules/
+campuscare.db
+.env
+.vercel

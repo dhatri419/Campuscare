@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="100%" height="100%">
+  <defs>
+    <radialGradient id="redBeaconGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff0000" />
+      <stop offset="70%" stop-color="#d63031" />
+      <stop offset="100%" stop-color="#8b0000" />
+    </radialGradient>
+    <filter id="beaconPulse" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Outer Pulsing Emergency Ring -->
+  <circle cx="60" cy="60" r="54" fill="url(#redBeaconGlow)" filter="url(#beaconPulse)" />
+  <circle cx="60" cy="60" r="48" fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="6,4" opacity="0.9" />
+
+  <!-- 108 Emergency Beacon Cap -->
+  <path d="M38 68 C38 42 82 42 82 68 Z" fill="#ffffff" opacity="0.25" />
+
+  <!-- Large Bold Medical Plus (+) Symbol in Pure White -->
+  <path d="M52 28 H68 V48 H88 V64 H68 V84 H52 V64 H32 V48 H52 Z" fill="#ffffff" filter="url(#beaconPulse)" />
+
+  <!-- 108 Text Pill at bottom -->
+  <rect x="36" y="90" width="48" height="18" rx="9" fill="#ffffff" />
+  <text x="60" y="103" font-family="'Impact', 'Arial Black', sans-serif" font-size="12" font-weight="900" fill="#d63031" text-anchor="middle" letter-spacing="1">108 SOS</text>
+</svg>

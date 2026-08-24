@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="100%" height="100%">
+  <defs>
+    <linearGradient id="botGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00d2d3" />
+      <stop offset="100%" stop-color="#01a3a4" />
+    </linearGradient>
+    <linearGradient id="botFace" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0c2461" />
+      <stop offset="100%" stop-color="#1e3799" />
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Antenna -->
+  <line x1="60" y1="12" x2="60" y2="24" stroke="#00d2d3" stroke-width="4" stroke-linecap="round" />
+  <circle cx="60" cy="12" r="6" fill="#00d2d3" filter="url(#glow)" />
+
+  <!-- Robot Head Outer -->
+  <rect x="22" y="24" width="76" height="66" rx="20" fill="url(#botGrad)" />
+  
+  <!-- Ear Nodes -->
+  <rect x="14" y="46" width="8" height="22" rx="4" fill="#0c2461" />
+  <rect x="98" y="46" width="8" height="22" rx="4" fill="#0c2461" />
+
+  <!-- Screen Face -->
+  <rect x="28" y="32" width="64" height="50" rx="14" fill="url(#botFace)" />
+
+  <!-- Glowing Cyan Eyes -->
+  <circle cx="44" cy="52" r="7" fill="#00d2d3" filter="url(#glow)" />
+  <circle cx="42" cy="50" r="2.5" fill="#ffffff" />
+  <circle cx="76" cy="52" r="7" fill="#00d2d3" filter="url(#glow)" />
+  <circle cx="74" cy="50" r="2.5" fill="#ffffff" />
+
+  <!-- Smiling Digital Mouth -->
+  <path d="M46 66 Q60 76 74 66" fill="none" stroke="#00d2d3" stroke-width="3" stroke-linecap="round" />
+
+  <!-- Medical Cross on Head -->
+  <circle cx="60" cy="24" r="10" fill="#ffffff" />
+  <path d="M57 18 H63 V22 H67 V26 H63 V30 H57 V26 H53 V22 H57 Z" fill="#ff4757" />
+
+  <!-- Small Stethoscope / Badge at bottom -->
+  <path d="M40 90 L40 102 C40 108 50 112 60 112 C70 112 80 108 80 102 L80 90" fill="none" stroke="#00d2d3" stroke-width="4" stroke-linecap="round" />
+  <circle cx="60" cy="112" r="5" fill="#ffd32a" />
+</svg>
