@@ -19,6 +19,11 @@ app.set('trust proxy', true);
 // Serve static frontend files
 app.use(express.static(path.join(__dirname)));
 
+// Root route handler for Vercel / serverless deployments
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, 'index.html'));
+});
+
 // Initialize Database
 db.init();
 
