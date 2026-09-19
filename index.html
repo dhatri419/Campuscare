@@ -89,7 +89,7 @@
     <div class="live-emergency-ticker">
       <div class="ticker-content-feed" id="liveTickerFeed">
         <span class="live-badge-flashing">● LIVE SOS STATUS</span>
-        <span id="tickerText">🚑 Campus 108 Ambulance: Standby at Main Gate | Medical Room: Block B Ground Floor (Ext: 911)</span>
+        <span id="tickerText">🚑 In Case of Emergency: E22 Room | Medical Room: Pharmacy Block Ground Floor (Ext: 911)</span>
       </div>
       <div style="font-size: 0.78rem; opacity: 0.9; white-space: nowrap;">
         <span>⏱️ Complaints auto-refresh (24h retention)</span>
@@ -268,39 +268,126 @@
                     <option value="Other Medical Concern">Other Medical Concern</option>
                   </select>
                 </div>
+              <path d="M50 24 L78 37 L50 50 L22 37 Z" fill="#ffffff" />
+              <path d="M72 40 V56" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" />
+              <circle cx="72" cy="58" r="2.5" fill="#ffffff" />
+              <path d="M30 42 V54 C30 65 70 65 70 54 V42" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.9" />
+              <circle cx="50" cy="74" r="8" fill="#ffd32a" />
+              <path d="M50 70 V78 M46 74 H54" stroke="#003366" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            <div>
+              <h3 id="formSectionTitle">Report Illness or Grievance</h3>
+              <p>Submit medical requests directly to campus dispensary & doctors</p>
+            </div>
+          </div>
 
-                <div class="form-field">
-                  <label for="compLocation">Hostel Room No. / Campus Department *</label>
-                  <input type="text" id="compLocation" name="location" class="form-input" placeholder="e.g. Block C, Room 204 or Physics Lab" required />
-                  
-                  <!-- Live GPS Location Share Button -->
-                  <button type="button" id="shareGpsBtn" class="btn-gps-location">
-                    <span>📍 Share My Immediate Live GPS Location</span>
-                  </button>
-                  <input type="hidden" id="gpsCoords" name="gps_coords" />
-                  <input type="hidden" id="mapsLink" name="maps_link" />
-                </div>
+          <!-- ROLE SELECTOR TABS -->
+          <div class="portal-role-tabs">
+            <button type="button" class="role-tab-btn active" id="studentRoleTab">
+              <span>🎓 Student Grievance</span>
+            </button>
+            <button type="button" class="role-tab-btn" id="facultyRoleTab">
+              <span>👨‍🏫 Faculty / Staff Care</span>
+            </button>
+          </div>
 
-                <div class="form-field">
-                  <label for="compDescription">Describe Health Issue / Symptoms *</label>
-                  <textarea id="compDescription" name="description" class="form-input" rows="3" placeholder="Explain your symptoms, duration, or any urgent help required by campus doctors..." required></textarea>
-                </div>
+          <!-- DYNAMIC SUBMISSION FORM -->
+          <form id="unifiedGrievanceForm" class="unified-form-grid">
+            
+            <!-- Hidden input to track role type -->
+            <input type="hidden" id="userRoleType" name="role_type" value="student" />
 
-                <button type="submit" class="btn-primary-action" id="submitComplaintBtn">
-                  Submit Health Complaint →
-                </button>
-              </form>
+            <!-- Row 1: Identification & Name -->
+            <div class="form-row-2col">
+              <div class="form-group">
+                <label id="lblIdentifier" for="userIdentifier">Student Registration No. *</label>
+                <input type="text" id="userIdentifier" name="identifier" class="form-input" placeholder="e.g. 21BCE1024 / 2024CS01" required />
+              </div>
+              <div class="form-group">
+                <label for="userName">Full Name *</label>
+                <input type="text" id="userName" name="name" class="form-input" placeholder="e.g. Rahul Sharma" required />
+              </div>
             </div>
 
-            <!-- Active Complaints History (24-Hour Retention Only) -->
-            <div>
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
-                <h4 style="font-family: var(--font-heading); font-size: 1.2rem; color: var(--navy-deep);">
-                  📋 My Active Complaints (Last 24 Hours)
+            <!-- Row 2: Contact & Department/Branch -->
+            <div class="form-row-2col">
+              <div class="form-group">
+                <label for="userContact">Phone Number *</label>
+                <input type="tel" id="userContact" name="contact" class="form-input" placeholder="e.g. +91 9876543210" required />
+              </div>
+              <div class="form-group">
+                <label id="lblDept" for="userDepartment">Branch / Department *</label>
+                <input type="text" id="userDepartment" name="department" class="form-input" placeholder="e.g. CSE / Mechanical / ECE" required />
+              </div>
+            </div>
+
+            <!-- Row 3: Illness Category & Severity Priority -->
+            <div class="form-row-2col">
+              <div class="form-group">
+                <label for="compCategory">Health Issue / Grievance Category *</label>
+                <select id="compCategory" name="category" class="form-input" required>
+                  <option value="" disabled selected>-- Select Illness / Issue --</option>
+                  <option value="Fever, Cold & Body Pain">🌡️ Fever, Cold & Body Pain</option>
+                  <option value="Severe Headache / Migraine">🤕 Severe Headache / Migraine</option>
+                  <option value="Stomach Pain / Food Poisoning">🤢 Stomach Pain / Food Poisoning</option>
+                  <option value="Physical Injury / Sprain / Wound">🩹 Physical Injury / Sprain / Wound</option>
+                  <option value="Eye, Ear & Dental Issues">👁️ Eye, Ear & Dental Issues</option>
+                  <option value="Skin & Allergy Issues">🧴 Skin & Allergy Issues</option>
+                  <option value="Breathing Problems / Asthma">🫁 Breathing Problems / Asthma</option>
+                  <option value="Hostel Hygiene & Water Grievance">🚰 Hostel Hygiene & Water Grievance</option>
+                  <option value="Emergency Rescue Needed">🚨 Emergency Rescue Needed</option>
+                  <option value="Other Medical Concern">🩺 Other Medical Concern</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="compPriority">Urgency Priority *</label>
+                <select id="compPriority" name="priority" class="form-input" required>
+                  <option value="Normal">🟢 Normal (OPD Routine Care)</option>
+                  <option value="Urgent">🟠 Urgent (Immediate Clinic Check)</option>
+                  <option value="Critical">🔴 Critical (High Distress / SOS)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Row 4: Exact Campus Location with GPS Assist -->
+            <div class="form-group">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+                <label for="compLocation" style="margin-bottom: 0;">Exact Campus Location *</label>
+                <button type="button" id="btnShareGps" class="btn-gps-chip" title="Detect and fill GPS coordinates">
+                  <span>📍 Auto-Detect GPS</span>
+                </button>
+              </div>
+              <input type="text" id="compLocation" name="location" class="form-input" placeholder="e.g. Hostel Block B Room 204 / Library 2nd Floor / E22 Room" required />
+              <input type="hidden" id="compGpsLink" name="gps_link" value="" />
+              <div id="gpsStatusNotice" class="gps-status-pill" style="display: none;"></div>
+            </div>
+
+            <!-- Row 5: Detailed Description / Symptoms -->
+            <div class="form-group">
+              <label for="compDescription">Symptoms & Medical Details *</label>
+              <textarea id="compDescription" name="description" rows="3" class="form-input" placeholder="Describe symptoms, temperature, pain level, duration, or any ongoing medications..." required></textarea>
+            </div>
+
+            <!-- Submit Button with Spinner -->
+            <button type="submit" class="btn-primary-action" id="btnSubmitGrievance">
+              <span id="submitBtnSpinner" class="spinner" style="display: none;"></span>
+              <span id="submitBtnText">Submit Medical Grievance / Request</span>
+              <span>➔</span>
+            </button>
+
+          </form>
+
+          <!-- 24-Hour Active Records Section -->
+          <div class="portal-active-records-pane" style="margin-top: 1.85rem; border-top: 1px solid rgba(0, 102, 204, 0.12); padding-top: 1.25rem;">
+            
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.85rem;">
+              <div>
+                <h4 style="font-family: var(--font-heading); font-size: 1.05rem; font-weight: 700; color: var(--navy-deep);">
+                  📋 Recent Medical Complaints (Last 24 Hours)
                 </h4>
                 <small style="color: var(--text-muted);">Complaints expire after 24h</small>
               </div>
-
               <div class="complaints-table-container">
                 <table class="campus-table">
                   <thead>
@@ -319,9 +406,7 @@
                 </table>
               </div>
             </div>
-
           </div>
-
         </section>
 
         <!-- RIGHT: CONVERSATIONAL AI HEALTH DOCTOR (ChatGPT / Claude / Gemini Style Interface) -->
@@ -367,14 +452,29 @@
             </button>
           </div>
 
-          <!-- Quick Topic Pills Bar -->
-          <div class="ai-quick-pills-bar">
-            <button class="quick-pill-btn" data-query="I have a high fever, chills, and body ache">🌡️ High Fever</button>
-            <button class="quick-pill-btn" data-query="Severe throbbing headache and migraine">🤕 Migraine / Headache</button>
-            <button class="quick-pill-btn" data-query="Cold, dry cough, and sore throat">🤧 Cold & Cough</button>
-            <button class="quick-pill-btn" data-query="Stomach ache, burning acidity, and nausea">🤢 Stomach Pain</button>
-            <button class="quick-pill-btn" data-query="Sprained my ankle while playing sports">🩹 Sprained Ankle</button>
-            <button class="quick-pill-btn" data-query="Minor bleeding cut from kitchen knife">🩸 Minor Cut</button>
+          <!-- Interactive 8 Medical Categories Tab Bar -->
+          <div class="ai-categories-nav-bar" id="aiCategoriesBar">
+            <button class="ai-cat-nav-btn active" data-cat="general">🩺 1. General</button>
+            <button class="ai-cat-nav-btn" data-cat="stomach">🤢 2. Stomach</button>
+            <button class="ai-cat-nav-btn" data-cat="injuries">🩹 3. Injuries</button>
+            <button class="ai-cat-nav-btn" data-cat="eye_ear_dental">👁️ 4. Eye/Ear/Dental</button>
+            <button class="ai-cat-nav-btn" data-cat="skin_allergy">🧴 5. Skin & Allergy</button>
+            <button class="ai-cat-nav-btn" data-cat="breathing">🫁 6. Breathing</button>
+            <button class="ai-cat-nav-btn" data-cat="other_conditions">🩺 7. Other Conditions</button>
+            <button class="ai-cat-nav-btn cat-emergency-tab" data-cat="emergency">🚨 8. Emergency SOS</button>
+          </div>
+
+          <!-- Dynamic Sub-Issue Pills Bar (Populated per selected category) -->
+          <div class="ai-quick-pills-bar" id="aiDynamicPillsContainer">
+            <!-- Default General Health Pills -->
+            <button class="quick-pill-btn" data-query="Fever, high temperature and chills">🌡️ Fever</button>
+            <button class="quick-pill-btn" data-query="Cold and runny nose with sneezing">🤧 Cold</button>
+            <button class="quick-pill-btn" data-query="Cough and throat irritation">😷 Cough</button>
+            <button class="quick-pill-btn" data-query="Sore throat and pain swallowing">🗣️ Sore throat</button>
+            <button class="quick-pill-btn" data-query="Headache and throbbing temple pain">🤕 Headache</button>
+            <button class="quick-pill-btn" data-query="Body pain and muscle soreness">💪 Body pain</button>
+            <button class="quick-pill-btn" data-query="Fatigue and weakness / exhaustion">🥱 Fatigue / Weakness</button>
+            <button class="quick-pill-btn" data-query="Dizziness and lightheadedness">💫 Dizziness</button>
           </div>
 
           <!-- Chat Messages Container -->
@@ -385,10 +485,20 @@
               <div class="msg-bubble">
                 <h4>Hello! I am your CampusCare AI Medical Assistant 🩺</h4>
                 <p>
-                  I'm here to provide <strong>instant, intelligent medical guidance, safe home remedies, and first-aid instructions</strong> for mild health problems (like fever, headaches, sore throat, acidity, minor cuts, or sprains).
+                  I'm here to help students verify symptoms, understand causes, get instant first-aid guidance, safe OTC medication advice, and emergency instructions for <strong>all major & minor health issues</strong> across 8 campus categories:
                 </p>
-                <p style="margin-top: 0.5rem; font-size: 0.84rem; color: #475569;">
-                  💡 <em>Type your symptoms or question below, or tap any quick topic pill above!</em>
+                <div class="ai-intro-categories-grid">
+                  <div class="intro-cat-item"><strong>1. General Health:</strong> Fever, Cold, Cough, Sore throat, Headache, Body pain, Fatigue, Dizziness</div>
+                  <div class="intro-cat-item"><strong>2. Stomach & Digestive:</strong> Stomach pain, Acidity, Indigestion, Nausea, Vomiting, Diarrhea, Constipation, Food poisoning</div>
+                  <div class="intro-cat-item"><strong>3. Injuries & Physical:</strong> Minor cuts, Bruises, Minor burns, Sprains, Muscle pain, Sports injuries, Deep cuts, Suspected fracture, Serious head injury</div>
+                  <div class="intro-cat-item"><strong>4. Eye, Ear & Dental:</strong> Eye irritation, Eye redness, Ear pain, Ear infection, Toothache, Gum pain</div>
+                  <div class="intro-cat-item"><strong>5. Skin & Allergy:</strong> Skin rash, Skin infection, Mild allergy, Severe allergic reaction</div>
+                  <div class="intro-cat-item"><strong>6. Breathing Problems:</strong> Asthma symptoms, Difficulty breathing, Severe breathing distress</div>
+                  <div class="intro-cat-item"><strong>7. Other Conditions:</strong> Infection, Dehydration, Severe migraine, High fever, Persistent vomiting, Diabetic emergency, Heat illness</div>
+                  <div class="intro-cat-item alert-cat"><strong>8. Emergency Situations:</strong> Chest pain, Loss of consciousness, Seizures, Confusion, Stroke signs, Major accidents, Heavy bleeding, Severe burns</div>
+                </div>
+                <p style="margin-top: 0.65rem; font-size: 0.84rem; color: #475569;">
+                  💡 <em>Tap any category or symptom above, or type your exact health issue below for an instant medical protocol!</em>
                 </p>
               </div>
             </div>
@@ -396,7 +506,7 @@
 
           <!-- Chat Input Bar -->
           <form id="aiChatForm" class="ai-chat-input-bar">
-            <input type="text" id="aiChatInput" placeholder="Ask AI Doctor (e.g. 'I have a fever and headache', 'How to treat a burn?')..." autocomplete="off" required />
+            <input type="text" id="aiChatInput" placeholder="Ask AI Doctor (e.g. 'Stomach pain and acidity', 'Asthma breathing issue', 'Minor cut')..." autocomplete="off" required />
             <button type="submit" class="btn-ai-send" id="aiSendBtn">
               <span>Send</span>
               <span>➤</span>
@@ -429,7 +539,7 @@
           <div class="guideline-card">
             <h4>🩺 2. Campus Medical Room & OPD</h4>
             <ul>
-              <li><strong>Location:</strong> Health Center, Block B, Ground Floor.</li>
+              <li><strong>Location:</strong> Medical Room: Pharmacy Block, Ground Floor | In case of emergency: E22 Room.</li>
               <li><strong>General OPD Hours:</strong> Monday – Saturday: 8:00 AM – 8:00 PM.</li>
               <li><strong>24/7 Emergency Ward:</strong> Always staffed with on-call doctor & nurse.</li>
               <li><strong>Campus Helpline:</strong> Extension 911 / Direct: +1 800 CAMPUS-CARE.</li>
@@ -586,7 +696,7 @@
 
         <div class="form-field">
           <label for="emerLocation">Exact Campus Location / Room No. *</label>
-          <input type="text" id="emerLocation" name="location" class="form-input" placeholder="e.g. Block B 3rd Floor / Main Canteen / Library" required />
+          <input type="text" id="emerLocation" name="location" class="form-input" placeholder="e.g. E22 Room / Pharmacy Block Ground Floor / Main Canteen / Library" required />
           
           <button type="button" id="shareEmerGpsBtn" class="btn-gps-location" style="background: rgba(255, 0, 0, 0.1); border-color: #ff0000; color: #dc2626;">
             <span>📍 Auto-Attach My Current GPS Coordinates</span>

@@ -765,6 +765,69 @@ body {
   animation: pulse-green 1.5s infinite;
 }
 
+/* Interactive 8 Medical Categories Nav Bar */
+.ai-categories-nav-bar {
+  padding: 0.5rem 0.85rem;
+  background: #f1f5f9;
+  border-bottom: 1px solid rgba(0, 102, 204, 0.1);
+  display: flex;
+  gap: 0.35rem;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: thin;
+}
+
+.ai-categories-nav-bar::-webkit-scrollbar {
+  height: 4px;
+}
+
+.ai-categories-nav-bar::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+.ai-cat-nav-btn {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #334155;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.35rem 0.65rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.ai-cat-nav-btn:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.ai-cat-nav-btn.active {
+  background: #0066cc;
+  color: #ffffff;
+  border-color: #0066cc;
+  box-shadow: 0 2px 6px rgba(0, 102, 204, 0.3);
+}
+
+.ai-cat-nav-btn.cat-emergency-tab {
+  border-color: #fca5a5;
+  color: #dc2626;
+  background: #fff1f2;
+}
+
+.ai-cat-nav-btn.cat-emergency-tab:hover {
+  background: #fee2e2;
+}
+
+.ai-cat-nav-btn.cat-emergency-tab.active {
+  background: #dc2626;
+  color: #ffffff;
+  border-color: #dc2626;
+  box-shadow: 0 2px 6px rgba(220, 38, 38, 0.35);
+}
+
 /* Quick Topic Pills */
 .ai-quick-pills-bar {
   padding: 0.65rem 1.25rem;
@@ -774,6 +837,7 @@ body {
   gap: 0.4rem;
   overflow-x: auto;
   white-space: nowrap;
+  scrollbar-width: thin;
 }
 
 .quick-pill-btn {
@@ -793,6 +857,46 @@ body {
   background: #0066cc;
   color: #ffffff;
   border-color: #0066cc;
+}
+
+.quick-pill-btn.pill-emergency {
+  border-color: #f87171;
+  color: #b91c1c;
+  background: #fef2f2;
+}
+
+.quick-pill-btn.pill-emergency:hover {
+  background: #dc2626;
+  color: #ffffff;
+  border-color: #dc2626;
+}
+
+/* Welcome Message Categories Grid */
+.ai-intro-categories-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.45rem;
+  margin-top: 0.75rem;
+  background: #f8fafc;
+  padding: 0.75rem;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+
+.intro-cat-item {
+  font-size: 0.79rem;
+  color: #334155;
+  line-height: 1.4;
+  padding: 0.25rem 0.4rem;
+  border-left: 3px solid #00a8ff;
+  background: #ffffff;
+  border-radius: 0 4px 4px 0;
+}
+
+.intro-cat-item.alert-cat {
+  border-left-color: #ef4444;
+  background: #fef2f2;
+  color: #991b1b;
 }
 
 /* Messages Scrollable Container */
@@ -1309,16 +1413,17 @@ table.campus-table tbody tr:hover {
   border-bottom: 2px solid rgba(0, 102, 204, 0.15);
   margin-bottom: 1.5rem;
   padding-bottom: 0.25rem;
+  flex-wrap: wrap;
 }
 
 .admin-main-tab-btn {
   background: transparent;
   border: none;
   font-family: var(--font-heading);
-  font-size: 1.05rem;
+  font-size: 1.02rem;
   font-weight: 800;
   color: var(--text-muted);
-  padding: 0.65rem 1.25rem;
+  padding: 0.7rem 1.25rem;
   border-radius: var(--radius-md) var(--radius-md) 0 0;
   cursor: pointer;
   display: flex;
@@ -1339,14 +1444,113 @@ table.campus-table tbody tr:hover {
   border-bottom: 3px solid #0066cc;
 }
 
+.admin-main-tab-btn.tab-sos-btn.active {
+  color: #dc2626;
+  background: rgba(220, 38, 38, 0.1);
+  border-bottom: 3px solid #dc2626;
+}
+
 .live-count-pill {
   background: #dc2626;
   color: #ffffff;
   font-size: 0.72rem;
   font-weight: 800;
-  padding: 0.15rem 0.5rem;
+  padding: 0.15rem 0.55rem;
   border-radius: var(--radius-full);
   margin-left: 4px;
+}
+
+/* Flashing Emergency SOS Alert Banner */
+.emergency-sos-banner {
+  background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);
+  border: 2.5px solid #ef4444;
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 0 25px rgba(239, 68, 68, 0.28);
+  position: relative;
+  overflow: hidden;
+  animation: emerPulseBorder 2s infinite ease-in-out;
+}
+
+@keyframes emerPulseBorder {
+  0% { box-shadow: 0 0 15px rgba(239, 68, 68, 0.25); border-color: #ef4444; }
+  50% { box-shadow: 0 0 30px rgba(239, 68, 68, 0.55); border-color: #b91c1c; }
+  100% { box-shadow: 0 0 15px rgba(239, 68, 68, 0.25); border-color: #ef4444; }
+}
+
+.emergency-sos-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1.5px dashed rgba(239, 68, 68, 0.35);
+  padding-bottom: 0.85rem;
+}
+
+.emer-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.siren-badge-flashing {
+  background: #dc2626;
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 900;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-full);
+  letter-spacing: 0.5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  animation: sirenFlash 1s infinite alternate;
+}
+
+@keyframes sirenFlash {
+  from { background-color: #dc2626; transform: scale(1); }
+  to { background-color: #991b1b; transform: scale(1.04); }
+}
+
+.emer-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1rem;
+}
+
+.emer-card-item {
+  background: #ffffff;
+  border-radius: var(--radius-md);
+  padding: 1.15rem;
+  border-left: 5px solid #dc2626;
+  box-shadow: 0 4px 14px rgba(220, 38, 38, 0.12);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.emer-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.65rem;
+}
+
+.emer-card-body {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin-bottom: 0.85rem;
+}
+
+.emer-card-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  align-items: center;
 }
 
 /* --------------------------------------------------------------------------

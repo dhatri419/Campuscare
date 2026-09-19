@@ -53,9 +53,9 @@
     </header>
 
     <!-- Main Container -->
-    <main class="portal-page-container" style="max-width: 1360px; width: 95%; margin: 2rem auto;">
+    <main class="portal-page-container" style="max-width: 1400px; width: 96%; margin: 2rem auto;">
       
-      <div class="unified-portal-card" style="padding: 2.5rem;">
+      <div class="unified-portal-card" style="padding: 2rem 2.5rem;">
         
         <div class="card-title-header">
           <!-- Inline Admin Shield SVG -->
@@ -74,15 +74,15 @@
           </svg>
           <div>
             <h3>Medical Authority & Rescue Command Center</h3>
-            <p>Authorized access for Campus Doctors, First-Responders & Medical Directorate (Real-Time Device & Login Sync)</p>
+            <p>Direct live command for Campus Doctors, Medical Directorate & Dispatch Team (Full User Directory, 24h Complaints & Instant SOS Alerts)</p>
           </div>
         </div>
 
         <!-- 1. AUTHENTICATION SECTION (Before Login) -->
-        <div id="adminLoginSection" style="max-width: 460px; margin: 2rem auto;">
+        <div id="adminLoginSection" style="max-width: 460px; margin: 2.5rem auto;">
           <div style="text-align: center; margin-bottom: 1.5rem;">
-            <span class="badge-tag badge-critical" style="padding: 0.35rem 1rem; font-size: 0.8rem;">
-              Restricted Developer & Doctor Key Only
+            <span class="badge-tag badge-critical" style="padding: 0.4rem 1.1rem; font-size: 0.82rem;">
+              🔒 Authorized Medical Officer & Admin Access Only
             </span>
           </div>
 
@@ -93,7 +93,7 @@
                 <input type="password" id="adminKey" name="key" class="form-input" placeholder="Enter secret admin passcode" style="padding-right: 45px;" required />
                 <button type="button" id="toggleAdminPassBtn" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; font-size: 1.1rem; color: var(--text-muted);" title="Show/Hide Passcode">👁️</button>
               </div>
-              <p class="field-hint" style="color: #64748b;">Confidential access restricted to college medical directorate & system developers.</p>
+              <p class="field-hint" style="color: #64748b;">Confidential access restricted to college medical directorate & system administrators.</p>
             </div>
 
             <button type="submit" class="btn-primary-action" style="background: linear-gradient(135deg, #1e3799 0%, #0c2461 100%);">
@@ -105,12 +105,12 @@
         <!-- 2. LOGGED-IN COMMAND CENTER (After Login) -->
         <div id="adminDashboardSection" style="display: none;">
           
-          <div class="user-active-bar" style="background: rgba(30, 55, 153, 0.08); border-color: rgba(30, 55, 153, 0.25);">
+          <div class="user-active-bar" style="background: rgba(30, 55, 153, 0.08); border-color: rgba(30, 55, 153, 0.25); margin-bottom: 1.5rem;">
             <div class="user-details">
               <h4>Active Medical Dispatch Console 🛡️</h4>
-              <p>Session: <strong>Authorized Doctor / Administrator</strong> | Auto-Syncing with Backend Database</p>
+              <p>Session: <strong>Authorized Doctor / Administrator</strong> | Medical Location: <strong>Pharmacy Block Ground Floor / E22 Room</strong></p>
             </div>
-            <div style="display: flex; gap: 0.75rem; align-items: center;">
+            <div style="display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap;">
               <button id="refreshAdminBtn" class="nav-link-btn" style="background: #ffffff; color: var(--blue-primary); border-color: rgba(0,102,204,0.3);">
                 🔄 Sync Now
               </button>
@@ -120,8 +120,24 @@
             </div>
           </div>
 
+          <!-- 🚨 OPEN EMERGENCY SOS LIVE ALERT BANNER (Prominently visible when active) -->
+          <div id="liveEmergencyBanner" class="emergency-sos-banner" style="display: none;">
+            <div class="emergency-sos-header">
+              <div class="emer-title-group">
+                <span class="siren-badge-flashing">🚨 ACTIVE CRITICAL SOS ALERTS</span>
+                <span style="font-weight: 800; color: #991b1b; font-size: 1.05rem;" id="emergencyBannerCount">0 Cases Requiring Immediate Medical Dispatch</span>
+              </div>
+              <div style="font-size: 0.82rem; color: #b91c1c; font-weight: 700;">
+                Emergency Location: E22 Room & Pharmacy Block (Ext: 911 / 108)
+              </div>
+            </div>
+            <div class="emer-card-grid" id="emergencyCardList">
+              <!-- Dynamically populated emergency cards -->
+            </div>
+          </div>
+
           <!-- Live Metrics Row -->
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; margin-bottom: 2rem;">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.15rem; margin-bottom: 1.75rem;">
             <div class="stat-chip">
               <div class="stat-icon-wrapper stat-icon-blue">📋</div>
               <div class="stat-info">
@@ -130,46 +146,61 @@
               </div>
             </div>
 
-            <div class="stat-chip">
+            <div class="stat-chip" style="border-color: rgba(220, 38, 38, 0.4);">
               <div class="stat-icon-wrapper stat-icon-red">🚨</div>
               <div class="stat-info">
                 <h4>Critical SOS / 108</h4>
-                <p id="metricEmergency" style="color: #dc2626;">0</p>
+                <p id="metricEmergency" style="color: #dc2626; font-weight: 900;">0</p>
               </div>
             </div>
 
             <div class="stat-chip">
-              <div class="stat-icon-wrapper stat-icon-green">👥</div>
+              <div class="stat-icon-wrapper stat-icon-purple">👥</div>
               <div class="stat-info">
-                <h4>Users Active Online</h4>
+                <h4>Registered Users</h4>
+                <p id="metricRegisteredUsers" style="color: #7c3aed;">0</p>
+              </div>
+            </div>
+
+            <div class="stat-chip">
+              <div class="stat-icon-wrapper stat-icon-green">🟢</div>
+              <div class="stat-info">
+                <h4>Online Active</h4>
                 <p id="metricActiveUsers" style="color: #059669;">0</p>
               </div>
             </div>
 
             <div class="stat-chip">
-              <div class="stat-icon-wrapper stat-icon-purple">📱</div>
+              <div class="stat-icon-wrapper stat-icon-blue">📱</div>
               <div class="stat-info">
                 <h4>Connected Devices</h4>
-                <p id="metricDevices" style="color: #6366f1;">0</p>
+                <p id="metricDevices" style="color: #0284c7;">0</p>
               </div>
             </div>
           </div>
 
-          <!-- Main View Navigation Tabs -->
+          <!-- Main View Navigation Tabs (4 Dedicated Views) -->
           <div class="admin-main-tabs">
             <button class="admin-main-tab-btn active" id="tabViewComplaints">
-              <span>📋 Active Grievance Tickets (24h)</span>
-              <span class="live-count-pill" id="complaintsCountBadge">0</span>
+              <span>📋 All Grievances (24h)</span>
+              <span class="live-count-pill" id="complaintsCountBadge" style="background:#0066cc;">0</span>
+            </button>
+            <button class="admin-main-tab-btn tab-sos-btn" id="tabViewEmergency">
+              <span>🚨 Emergency SOS Triage</span>
+              <span class="live-count-pill" id="emergencyCountBadge">0</span>
+            </button>
+            <button class="admin-main-tab-btn" id="tabViewUsers">
+              <span>👥 Registered Users Directory</span>
+              <span class="live-count-pill" id="usersCountBadge" style="background:#7c3aed;">0</span>
             </button>
             <button class="admin-main-tab-btn" id="tabViewActivity">
-              <span>👥 Live User Logins & Devices</span>
-              <span class="live-count-pill" id="activityCountBadge" style="background: #10b981;">0</span>
+              <span>📱 Live Logins & Devices</span>
+              <span class="live-count-pill" id="activityCountBadge" style="background:#10b981;">0</span>
             </button>
           </div>
 
-          <!-- TAB 1: COMPLAINTS MASTER FEED -->
+          <!-- TAB 1: COMPLAINTS MASTER FEED (24h) -->
           <div id="viewComplaintsContainer">
-            <!-- Controls: Filters & Search -->
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.25rem;">
               <div class="auth-switch-tabs" style="margin-bottom: 0; min-width: 320px;">
                 <button class="auth-tab-btn active" data-filter="all">All 24h Records</button>
@@ -179,7 +210,7 @@
               </div>
 
               <div style="display: flex; gap: 0.5rem; align-items: center;">
-                <input type="text" id="searchFilter" class="form-input" placeholder="Search Reg No, Room, Symptoms, Device..." style="width: 280px; padding: 0.55rem 0.95rem;" />
+                <input type="text" id="searchFilter" class="form-input" placeholder="Search Reg No, Name, Phone, Symptoms, Room..." style="width: 320px; padding: 0.55rem 0.95rem;" />
               </div>
             </div>
 
@@ -189,10 +220,10 @@
                 <thead>
                   <tr>
                     <th>Ticket</th>
-                    <th>User / Reg No</th>
+                    <th>User / Registered Member</th>
                     <th>Priority</th>
                     <th>Category</th>
-                    <th>Location & Live GPS</th>
+                    <th>Location & GPS</th>
                     <th>Device Logged From</th>
                     <th>Medical Description</th>
                     <th>Triage Action</th>
@@ -206,15 +237,87 @@
             </div>
           </div>
 
-          <!-- TAB 2: LIVE USER LOGINS & MULTI-DEVICE MONITOR -->
-          <div id="viewActivityContainer" style="display: none;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+          <!-- TAB 2: DEDICATED EMERGENCY SOS TRIAGE -->
+          <div id="viewEmergencyContainer" style="display: none;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; flex-wrap: wrap; gap: 0.75rem;">
               <div>
-                <h4 style="font-family: var(--font-heading); font-size: 1.25rem; color: var(--navy-deep);">
+                <h4 style="font-family: var(--font-heading); font-size: 1.25rem; color: #b91c1c; font-weight: 800;">
+                  🚨 Emergency SOS & Critical Ambulance Requests (Openly Visible)
+                </h4>
+                <p style="color: var(--text-muted); font-size: 0.86rem;">
+                  Direct emergency calls & critical triage requiring rapid doctor response. Emergency Base: <strong>Pharmacy Block Ground Floor / E22 Room</strong>.
+                </p>
+              </div>
+              <span class="badge-tag badge-critical" style="font-size: 0.85rem; padding: 0.4rem 1rem;">
+                🚨 24/7 Red Alert Mode Active
+              </span>
+            </div>
+
+            <div class="complaints-table-container">
+              <table class="campus-table" id="emergencyTable">
+                <thead>
+                  <tr>
+                    <th>SOS Ticket</th>
+                    <th>Caller / Registered User</th>
+                    <th>Phone & Quick Call</th>
+                    <th>Campus Location & Live GPS</th>
+                    <th>Emergency Symptoms</th>
+                    <th>Device</th>
+                    <th>Rescue Status & Action</th>
+                    <th>Time Reported</th>
+                  </tr>
+                </thead>
+                <tbody id="emergencyTableBody">
+                  <tr><td colspan="8" style="text-align: center; color: var(--text-muted); padding: 2rem;">Loading emergency complaints...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- TAB 3: REGISTERED USERS DIRECTORY -->
+          <div id="viewUsersContainer" style="display: none;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; flex-wrap: wrap; gap: 0.75rem;">
+              <div>
+                <h4 style="font-family: var(--font-heading); font-size: 1.25rem; color: var(--navy-deep); font-weight: 800;">
+                  👥 Registered Campus Members Directory (Students & Faculty)
+                </h4>
+                <p style="color: var(--text-muted); font-size: 0.86rem;">
+                  Complete roster of students, faculty, and staff registered in CampusCare with live status and history.
+                </p>
+              </div>
+              <input type="text" id="userSearchFilter" class="form-input" placeholder="Search Reg No, Name, Phone, Role..." style="width: 280px; padding: 0.5rem 0.9rem;" />
+            </div>
+
+            <div class="complaints-table-container">
+              <table class="campus-table" id="usersTable">
+                <thead>
+                  <tr>
+                    <th>Reg No / ID</th>
+                    <th>Full Name</th>
+                    <th>Role</th>
+                    <th>Contact Phone</th>
+                    <th>Complaints Filed</th>
+                    <th>Live Status</th>
+                    <th>Last Connected Device</th>
+                    <th>Registered Date</th>
+                  </tr>
+                </thead>
+                <tbody id="usersTableBody">
+                  <tr><td colspan="8" style="text-align: center; color: var(--text-muted); padding: 2rem;">Loading registered users directory...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- TAB 4: LIVE USER LOGINS & MULTI-DEVICE MONITOR -->
+          <div id="viewActivityContainer" style="display: none;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.75rem;">
+              <div>
+                <h4 style="font-family: var(--font-heading); font-size: 1.25rem; color: var(--navy-deep); font-weight: 800;">
                   📱 Real-Time User Logins & Multi-Device Activity Log
                 </h4>
                 <p style="color: var(--text-muted); font-size: 0.86rem;">
-                  Every person who signs in or logs in to file a complaint is tracked here with their device, IP, and timestamp.
+                  Every person who signs in, registers, or logs in to file a complaint is tracked here with their device, IP, and timestamp.
                 </p>
               </div>
               <span class="status-badge-active">● Live Auto-Syncing</span>
@@ -256,8 +359,8 @@
             <path d="M44 26 H56 V36 H66 V48 H56 V58 H44 V48 H34 V36 H44 Z" fill="#ffffff" />
           </svg>
           <div>
-            <h4 style="font-family: var(--font-heading); font-size: 1.2rem; font-weight: 800;">CampusCare Administration Console</h4>
-            <p style="font-size: 0.8rem; color: #94a3b8;">Confidential college emergency dispatch records</p>
+            <h4 style="font-family: var(--font-heading); font-size: 1.2rem; font-weight: 800;">CampusCare Administration & Medical Command</h4>
+            <p style="font-size: 0.8rem; color: #94a3b8;">In case of emergency: E22 Room | Medical Room: Pharmacy Block Ground Floor (Ext: 911 / 108)</p>
           </div>
         </div>
         <p style="font-size: 0.8rem; color: #94a3b8;">&copy; 2026 CampusCare. Automatic 24-hour compliance.</p>
@@ -269,6 +372,7 @@
     const ADMIN_KEY = 'adminsecret';
     let adminToken = sessionStorage.getItem('campuscare_admin_token');
     let allComplaints = [];
+    let allUsers = [];
     let allActivity = [];
     let activeFilter = 'all';
 
@@ -276,37 +380,46 @@
     const dashSection = document.getElementById('adminDashboardSection');
     const loginForm = document.getElementById('adminLoginForm');
     const tableBody = document.getElementById('adminTableBody');
+    const emergencyTableBody = document.getElementById('emergencyTableBody');
+    const usersTableBody = document.getElementById('usersTableBody');
     const activityTableBody = document.getElementById('activityTableBody');
     const searchInput = document.getElementById('searchFilter');
+    const userSearchInput = document.getElementById('userSearchFilter');
 
     const tabViewComplaints = document.getElementById('tabViewComplaints');
+    const tabViewEmergency = document.getElementById('tabViewEmergency');
+    const tabViewUsers = document.getElementById('tabViewUsers');
     const tabViewActivity = document.getElementById('tabViewActivity');
+
     const viewComplaintsContainer = document.getElementById('viewComplaintsContainer');
+    const viewEmergencyContainer = document.getElementById('viewEmergencyContainer');
+    const viewUsersContainer = document.getElementById('viewUsersContainer');
     const viewActivityContainer = document.getElementById('viewActivityContainer');
 
-    // Switch Main Tabs
-    if (tabViewComplaints && tabViewActivity) {
-      tabViewComplaints.addEventListener('click', () => {
-        tabViewComplaints.classList.add('active');
-        tabViewActivity.classList.remove('active');
-        viewComplaintsContainer.style.display = 'block';
-        viewActivityContainer.style.display = 'none';
-      });
+    const liveEmergencyBanner = document.getElementById('liveEmergencyBanner');
+    const emergencyBannerCount = document.getElementById('emergencyBannerCount');
+    const emergencyCardList = document.getElementById('emergencyCardList');
 
-      tabViewActivity.addEventListener('click', () => {
-        tabViewActivity.classList.add('active');
-        tabViewComplaints.classList.remove('active');
-        viewComplaintsContainer.style.display = 'none';
-        viewActivityContainer.style.display = 'block';
-        fetchActivity();
-      });
+    // Switch Main Tabs
+    function showTab(activeTabBtn, activeContainer) {
+      [tabViewComplaints, tabViewEmergency, tabViewUsers, tabViewActivity].forEach(btn => btn && btn.classList.remove('active'));
+      [viewComplaintsContainer, viewEmergencyContainer, viewUsersContainer, viewActivityContainer].forEach(c => c && (c.style.display = 'none'));
+      
+      if (activeTabBtn) activeTabBtn.classList.add('active');
+      if (activeContainer) activeContainer.style.display = 'block';
     }
+
+    if (tabViewComplaints) tabViewComplaints.addEventListener('click', () => showTab(tabViewComplaints, viewComplaintsContainer));
+    if (tabViewEmergency) tabViewEmergency.addEventListener('click', () => showTab(tabViewEmergency, viewEmergencyContainer));
+    if (tabViewUsers) tabViewUsers.addEventListener('click', () => { showTab(tabViewUsers, viewUsersContainer); fetchUsers(); });
+    if (tabViewActivity) tabViewActivity.addEventListener('click', () => { showTab(tabViewActivity, viewActivityContainer); fetchActivity(); });
 
     const updateAdminUI = () => {
       if (adminToken) {
         loginSection.style.display = 'none';
         dashSection.style.display = 'block';
         fetchComplaints();
+        fetchUsers();
         fetchActivity();
       } else {
         loginSection.style.display = 'block';
@@ -317,8 +430,8 @@
     // Admin Login
     loginForm.addEventListener('submit', async e => {
       e.preventDefault();
-      const key = loginForm.elements['key'].value;
-      if (key === ADMIN_KEY || key === 'admin123' || key === 'campuscare2026') {
+      const key = loginForm.elements['key'].value.trim();
+      if (key === ADMIN_KEY || key === 'admin123' || key === 'campuscare2026' || key === 'admin@1234' || key === 'admin') {
         adminToken = ADMIN_KEY;
         sessionStorage.setItem('campuscare_admin_token', adminToken);
         updateAdminUI();
@@ -359,12 +472,32 @@
         if (res.ok && data.complaints) {
           allComplaints = data.complaints;
           renderAdminTable();
+          renderEmergencyTable();
+          updateEmergencyBanner();
           updateMetrics();
         } else {
           loadAdminLocalComplaints();
         }
       } catch (e) {
         loadAdminLocalComplaints();
+      }
+    }
+
+    // Fetch All Registered Users
+    async function fetchUsers() {
+      try {
+        const res = await fetch('/api/admin/users', {
+          headers: { 'Authorization': `Bearer ${adminToken}` }
+        });
+        const data = await res.json();
+        if (res.ok && data.users) {
+          allUsers = data.users;
+          renderUsersTable();
+          document.getElementById('metricRegisteredUsers').innerText = allUsers.length;
+          document.getElementById('usersCountBadge').innerText = allUsers.length;
+        }
+      } catch (e) {
+        // quiet fallback
       }
     }
 
@@ -408,15 +541,73 @@
         }
       }
       renderAdminTable();
+      renderEmergencyTable();
+      updateEmergencyBanner();
       updateMetrics();
     }
 
     function updateMetrics() {
+      const emerCount = allComplaints.filter(c => c.emergency == 1 || c.priority === 'Critical').length;
       document.getElementById('metricTotal').innerText = allComplaints.length;
       document.getElementById('complaintsCountBadge').innerText = allComplaints.length;
-      document.getElementById('metricEmergency').innerText = allComplaints.filter(c => c.emergency == 1 || c.priority === 'Critical').length;
+      document.getElementById('metricEmergency').innerText = emerCount;
+      document.getElementById('emergencyCountBadge').innerText = emerCount;
     }
 
+    // Update Top Flashing Emergency Banner
+    function updateEmergencyBanner() {
+      const emergencies = allComplaints.filter(c => (c.emergency == 1 || c.priority === 'Critical') && c.status !== 'Resolved');
+      if (emergencies.length > 0) {
+        liveEmergencyBanner.style.display = 'block';
+        emergencyBannerCount.innerText = `${emergencies.length} Critical Case${emergencies.length > 1 ? 's' : ''} Requiring Immediate Dispatch`;
+        
+        emergencyCardList.innerHTML = '';
+        emergencies.forEach(em => {
+          const card = document.createElement('div');
+          card.className = 'emer-card-item';
+          
+          const callerName = em.name || (em.reg_num === 'EMERGENCY-CALLER' ? 'Emergency Caller' : 'Campus Member');
+          const callerPhone = em.phone && em.phone !== 'N/A' ? em.phone : '';
+          
+          let phoneLinkHtml = callerPhone ? `<a href="tel:${callerPhone}" style="color:#0284c7; font-weight:800; text-decoration:underline;">📞 ${callerPhone}</a>` : '<span style="color:#64748b;">No direct phone</span>';
+
+          const mapLinkHtml = em.maps_link 
+            ? `<a href="${em.maps_link}" target="_blank" class="nav-link-btn" style="padding:0.35rem 0.75rem; font-size:0.8rem; background:#0284c7; color:#fff; border:none;">📍 Live GPS</a>` 
+            : '';
+
+          card.innerHTML = `
+            <div>
+              <div class="emer-card-top">
+                <div>
+                  <strong style="color: #991b1b; font-size: 1.05rem;">🚨 #${em.id} • ${callerName}</strong>
+                  <div style="font-size: 0.82rem; margin-top: 2px;">${phoneLinkHtml}</div>
+                </div>
+                <span class="badge-tag badge-critical" style="font-size:0.75rem;">${em.status || 'Critical Alert'}</span>
+              </div>
+              <div class="emer-card-body">
+                <strong>📍 Location:</strong> ${em.location || 'Campus Premises'}<br/>
+                <strong>🩺 Medical Details:</strong> ${em.description}
+              </div>
+            </div>
+            <div class="emer-card-actions">
+              ${mapLinkHtml}
+              ${callerPhone ? `<a href="tel:${callerPhone}" class="nav-link-btn" style="padding:0.35rem 0.75rem; font-size:0.8rem; background:#16a34a; color:#fff; border:none;">📞 Call Caller</a>` : ''}
+              <button onclick="updateCaseStatus(${em.id}, 'Doctor Dispatched')" class="nav-link-btn" style="padding:0.35rem 0.75rem; font-size:0.8rem; background:#dc2626; color:#fff; border:none;">
+                🚑 Dispatch Team
+              </button>
+              <button onclick="updateCaseStatus(${em.id}, 'Resolved')" class="nav-link-btn" style="padding:0.35rem 0.75rem; font-size:0.8rem; background:#475569; color:#fff; border:none;">
+                ✅ Mark Resolved
+              </button>
+            </div>
+          `;
+          emergencyCardList.appendChild(card);
+        });
+      } else {
+        liveEmergencyBanner.style.display = 'none';
+      }
+    }
+
+    // Render Master Complaints Table
     function renderAdminTable() {
       const searchTerm = (searchInput.value || '').toLowerCase().trim();
       let filtered = allComplaints;
@@ -501,7 +692,110 @@
       });
     }
 
+    // Render Dedicated Emergency SOS Triage Table
+    function renderEmergencyTable() {
+      if (!emergencyTableBody) return;
+      const emergencies = allComplaints.filter(c => c.emergency == 1 || c.priority === 'Critical');
 
+      if (emergencies.length === 0) {
+        emergencyTableBody.innerHTML = '<tr><td colspan="8" style="text-align: center; color: var(--text-muted); padding: 2rem;">No active emergency SOS alerts logged in the last 24 hours.</td></tr>';
+        return;
+      }
+
+      emergencyTableBody.innerHTML = '';
+      emergencies.forEach(em => {
+        const tr = document.createElement('tr');
+        tr.style.background = em.status === 'Resolved' ? '#f8fafc' : '#fff5f5';
+
+        const callerName = em.name || (em.reg_num === 'EMERGENCY-CALLER' ? 'Emergency Caller' : 'Campus Member');
+        const callerPhone = em.phone && em.phone !== 'N/A' ? em.phone : 'N/A';
+        const phoneHtml = callerPhone !== 'N/A' 
+          ? `<a href="tel:${callerPhone}" style="color:#0284c7; font-weight:800; text-decoration:underline;">📞 ${callerPhone}</a>`
+          : '<span style="color:#94a3b8;">N/A</span>';
+
+        const mapBtn = em.maps_link 
+          ? `<br/><a href="${em.maps_link}" target="_blank" class="map-pin-link" style="margin-top:4px;">📍 Open Live GPS Map</a>` 
+          : '';
+
+        const isMobile = (em.device_info || '').toLowerCase().includes('mobile');
+        const devPill = em.device_info 
+          ? `<span class="device-pill ${isMobile ? 'device-pill-mobile' : 'device-pill-desktop'}">${em.device_info}</span>`
+          : '<span style="color:#94a3b8; font-size:0.8rem;">Browser</span>';
+
+        tr.innerHTML = `
+          <td><strong style="color:#dc2626;">🚨 #${em.id}</strong></td>
+          <td>
+            <strong style="color:var(--navy-deep);">${callerName}</strong><br/>
+            <small style="color:var(--text-muted);">${em.reg_num || 'SOS Caller'}</small>
+          </td>
+          <td>${phoneHtml}</td>
+          <td>📍 ${em.location || 'Campus Premises'}${mapBtn}</td>
+          <td style="max-width:240px; word-break:break-word; color:#991b1b; font-weight:600;">${em.description}</td>
+          <td>${devPill}</td>
+          <td>
+            <select class="form-input" style="padding: 0.35rem 0.55rem; font-size: 0.8rem; width: auto; border-color:#dc2626;" onchange="updateCaseStatus(${em.id}, this.value)">
+              <option value="Urgent Triage" ${em.status === 'Urgent Triage' ? 'selected' : ''}>🚨 Urgent Triage</option>
+              <option value="Doctor Dispatched" ${em.status === 'Doctor Dispatched' ? 'selected' : ''}>🚑 Doctor Dispatched</option>
+              <option value="In Progress" ${em.status === 'In Progress' ? 'selected' : ''}>🩺 Under Treatment</option>
+              <option value="Resolved" ${em.status === 'Resolved' ? 'selected' : ''}>✅ Resolved</option>
+            </select>
+          </td>
+          <td><small>${new Date(em.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</small></td>
+        `;
+        emergencyTableBody.appendChild(tr);
+      });
+    }
+
+    // Render Registered Users Table
+    function renderUsersTable() {
+      if (!usersTableBody) return;
+      const search = (userSearchInput && userSearchInput.value ? userSearchInput.value : '').toLowerCase().trim();
+      let filtered = allUsers;
+
+      if (search) {
+        filtered = filtered.filter(u => 
+          (u.reg_num && u.reg_num.toLowerCase().includes(search)) ||
+          (u.name && u.name.toLowerCase().includes(search)) ||
+          (u.phone && u.phone.toLowerCase().includes(search)) ||
+          (u.role && u.role.toLowerCase().includes(search))
+        );
+      }
+
+      if (filtered.length === 0) {
+        usersTableBody.innerHTML = '<tr><td colspan="8" style="text-align: center; color: var(--text-muted); padding: 2rem;">No registered users found.</td></tr>';
+        return;
+      }
+
+      usersTableBody.innerHTML = '';
+      filtered.forEach(u => {
+        const tr = document.createElement('tr');
+        const roleBadge = u.role === 'Faculty' 
+          ? '<span class="badge-tag" style="background:#e0e7ff; color:#3730a3;">Faculty / Staff</span>'
+          : '<span class="badge-tag" style="background:#e0f2fe; color:#0369a1;">Student</span>';
+
+        const statusBadge = u.live_status === 'Active'
+          ? '<span class="status-badge-active">Online</span>'
+          : (u.live_status === 'Critical Alert' ? '<span class="badge-tag badge-critical">🚨 SOS Alert</span>' : '<span class="status-badge-offline">Offline</span>');
+
+        const phoneHtml = u.phone && u.phone !== 'N/A' 
+          ? `<a href="tel:${u.phone}" style="color:#0284c7; font-weight:600;">📞 ${u.phone}</a>` 
+          : '<span style="color:#94a3b8;">N/A</span>';
+
+        tr.innerHTML = `
+          <td><strong>${u.reg_num}</strong></td>
+          <td><strong style="color:var(--navy-deep);">${u.name || 'Campus Member'}</strong></td>
+          <td>${roleBadge}</td>
+          <td>${phoneHtml}</td>
+          <td><strong style="color:#0066cc;">${u.complaint_count || 0}</strong></td>
+          <td>${statusBadge}</td>
+          <td><small>${u.last_device || 'Web'}</small></td>
+          <td><small>${u.created_at ? new Date(u.created_at).toLocaleDateString() : 'Active'}</small></td>
+        `;
+        usersTableBody.appendChild(tr);
+      });
+    }
+
+    // Render Login Activity Table
     function renderActivityTable() {
       if (!activityTableBody) return;
       if (allActivity.length === 0) {
@@ -543,6 +837,10 @@
       const item = allComplaints.find(c => c.id === id);
       if (item) item.status = newStatus;
       updateMetrics();
+      updateEmergencyBanner();
+      renderAdminTable();
+      renderEmergencyTable();
+
       try {
         await fetch(`/api/admin/complaints/${id}/status`, {
           method: 'POST',
@@ -565,20 +863,24 @@
     });
 
     if (searchInput) searchInput.addEventListener('input', renderAdminTable);
+    if (userSearchInput) userSearchInput.addEventListener('input', renderUsersTable);
+
     if (document.getElementById('refreshAdminBtn')) {
       document.getElementById('refreshAdminBtn').addEventListener('click', () => {
         fetchComplaints();
+        fetchUsers();
         fetchActivity();
       });
     }
 
-    // Auto Refresh every 6 seconds for live monitoring
+    // Auto Refresh every 4 seconds for live monitoring
     setInterval(() => {
       if (adminToken) {
         fetchComplaints();
+        fetchUsers();
         fetchActivity();
       }
-    }, 6000);
+    }, 4000);
 
     updateAdminUI();
   </script>
