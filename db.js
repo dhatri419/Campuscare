@@ -1,6 +1,7 @@
 // db.js - Robust Dual Database Engine (SQLite3 & PostgreSQL) for CampusCare
 const path = require('path');
 const fs = require('fs');
+const os = require('os');
 
 const usePostgres = Boolean(process.env.DATABASE_URL && process.env.DATABASE_URL.startsWith('postgres'));
 
@@ -16,9 +17,18 @@ if (usePostgres) {
 
   function convertSql(sql) {
     let paramIdx = 1;
-    let converted = sql.replace(/\?/g, () => `$${paramIdx++}`);
+    let isInsertOrIgnore = /^\s*INSERT\s+OR\s+IGNORE\s+INTO\s+/i.test(sql);
+    let converted = sql.replace(/^\s*INSERT\s+OR\s+IGNORE\s+INTO\s+/i, 'INSERT INTO ');
+    converted = converted.replace(/\?/g, () => `$${paramIdx++}`);
     converted = converted.replace(/datetime\('now',\s*'-24 hours'\)/gi, "NOW() - INTERVAL '24 hours'");
     converted = converted.replace(/datetime\('now'\)/gi, 'NOW()');
+    if (isInsertOrIgnore && !/ON\s+CONFLICT/i.test(converted)) {
+      if (/INSERT\s+INTO\s+users\b/i.test(converted)) {
+        converted += ' ON CONFLICT (reg_num) DO NOTHING';
+      } else {
+        converted += ' ON CONFLICT DO NOTHING';
+      }
+    }
     return converted;
   }
 
@@ -144,24 +154,40 @@ if (usePostgres) {
     }
   };
 } else {
-  // SQLite3 Local File Storage (Default & 100% Zero Configuration)
-  const sqlite3 = require('sqlite3').verbose();
-  const dbFile = path.join(__dirname, 'campuscare.db');
-  const sqliteDb = new sqlite3.Database(dbFile);
+  // SQLite3 Local File Storage (Default & Zero Configuration)
+  // On Vercel serverless, __dirname is read-only, so fall back to os.tmpdir().
+  let sqliteDb = null;
+  let sqliteLoadError = null;
+  const dbFile = process.env.VERCEL
+    ? path.join(os.tmpdir(), 'campuscare.db')
+    : path.join(__dirname, 'campuscare.db');
+
+  try {
+    const sqlite3 = require('sqlite3').verbose();
+    sqliteDb = new sqlite3.Database(dbFile);
+  } catch (err) {
+    sqliteLoadError = err;
+    console.error('⚠️ SQLite3 unavailable in this runtime. Set DATABASE_URL for PostgreSQL:', err.message);
+  }
+
+  const unavailableError = () => sqliteLoadError || new Error('Database unavailable. Configure DATABASE_URL for PostgreSQL.');
 
   db = {
-    type: 'sqlite3',
+    type: sqliteDb ? 'sqlite3' : 'unavailable',
     dbFile,
     all: (sql, params = [], callback) => {
       if (typeof params === 'function') { callback = params; params = []; }
+      if (!sqliteDb) { if (callback) callback(unavailableError(), []); return; }
       sqliteDb.all(sql, params, callback);
     },
     get: (sql, params = [], callback) => {
       if (typeof params === 'function') { callback = params; params = []; }
+      if (!sqliteDb) { if (callback) callback(unavailableError(), null); return; }
       sqliteDb.get(sql, params, callback);
     },
     run: function (sql, params = [], callback) {
       if (typeof params === 'function') { callback = params; params = []; }
+      if (!sqliteDb) { if (callback) callback.call({ lastID: null, changes: 0 }, unavailableError()); return; }
       sqliteDb.run(sql, params, function (err) {
         if (callback) callback.call(this, err);
       });
@@ -192,6 +218,7 @@ if (usePostgres) {
       };
     },
     init: () => {
+      if (!sqliteDb) return;
       sqliteDb.serialize(() => {
         sqliteDb.run(`
           CREATE TABLE IF NOT EXISTS users (

@@ -268,123 +268,35 @@
                     <option value="Other Medical Concern">Other Medical Concern</option>
                   </select>
                 </div>
-              <path d="M50 24 L78 37 L50 50 L22 37 Z" fill="#ffffff" />
-              <path d="M72 40 V56" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" />
-              <circle cx="72" cy="58" r="2.5" fill="#ffffff" />
-              <path d="M30 42 V54 C30 65 70 65 70 54 V42" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.9" />
-              <circle cx="50" cy="74" r="8" fill="#ffd32a" />
-              <path d="M50 70 V78 M46 74 H54" stroke="#003366" stroke-width="2" stroke-linecap="round" />
-            </svg>
-            <div>
-              <h3 id="formSectionTitle">Report Illness or Grievance</h3>
-              <p>Submit medical requests directly to campus dispensary & doctors</p>
-            </div>
-          </div>
 
-          <!-- ROLE SELECTOR TABS -->
-          <div class="portal-role-tabs">
-            <button type="button" class="role-tab-btn active" id="studentRoleTab">
-              <span>🎓 Student Grievance</span>
-            </button>
-            <button type="button" class="role-tab-btn" id="facultyRoleTab">
-              <span>👨‍🏫 Faculty / Staff Care</span>
-            </button>
-          </div>
+                <div class="form-field">
+                  <label for="compLocation">Hostel Room No. / Campus Department *</label>
+                  <input type="text" id="compLocation" name="location" class="form-input" placeholder="e.g. Block C, Room 204 or Pharmacy Block" required />
+                  
+                  <!-- Live GPS Location Share Button -->
+                  <button type="button" id="shareGpsBtn" class="btn-gps-location">
+                    <span>📍 Share My Immediate Live GPS Location</span>
+                  </button>
+                  <input type="hidden" id="gpsCoords" name="gps_coords" />
+                  <input type="hidden" id="mapsLink" name="maps_link" />
+                </div>
 
-          <!-- DYNAMIC SUBMISSION FORM -->
-          <form id="unifiedGrievanceForm" class="unified-form-grid">
-            
-            <!-- Hidden input to track role type -->
-            <input type="hidden" id="userRoleType" name="role_type" value="student" />
+                <div class="form-field">
+                  <label for="compDescription">Describe Health Issue / Symptoms *</label>
+                  <textarea id="compDescription" name="description" class="form-input" rows="3" placeholder="Explain your symptoms, duration, or any urgent help required by campus doctors..." required></textarea>
+                </div>
 
-            <!-- Row 1: Identification & Name -->
-            <div class="form-row-2col">
-              <div class="form-group">
-                <label id="lblIdentifier" for="userIdentifier">Student Registration No. *</label>
-                <input type="text" id="userIdentifier" name="identifier" class="form-input" placeholder="e.g. 21BCE1024 / 2024CS01" required />
-              </div>
-              <div class="form-group">
-                <label for="userName">Full Name *</label>
-                <input type="text" id="userName" name="name" class="form-input" placeholder="e.g. Rahul Sharma" required />
-              </div>
-            </div>
-
-            <!-- Row 2: Contact & Department/Branch -->
-            <div class="form-row-2col">
-              <div class="form-group">
-                <label for="userContact">Phone Number *</label>
-                <input type="tel" id="userContact" name="contact" class="form-input" placeholder="e.g. +91 9876543210" required />
-              </div>
-              <div class="form-group">
-                <label id="lblDept" for="userDepartment">Branch / Department *</label>
-                <input type="text" id="userDepartment" name="department" class="form-input" placeholder="e.g. CSE / Mechanical / ECE" required />
-              </div>
-            </div>
-
-            <!-- Row 3: Illness Category & Severity Priority -->
-            <div class="form-row-2col">
-              <div class="form-group">
-                <label for="compCategory">Health Issue / Grievance Category *</label>
-                <select id="compCategory" name="category" class="form-input" required>
-                  <option value="" disabled selected>-- Select Illness / Issue --</option>
-                  <option value="Fever, Cold & Body Pain">🌡️ Fever, Cold & Body Pain</option>
-                  <option value="Severe Headache / Migraine">🤕 Severe Headache / Migraine</option>
-                  <option value="Stomach Pain / Food Poisoning">🤢 Stomach Pain / Food Poisoning</option>
-                  <option value="Physical Injury / Sprain / Wound">🩹 Physical Injury / Sprain / Wound</option>
-                  <option value="Eye, Ear & Dental Issues">👁️ Eye, Ear & Dental Issues</option>
-                  <option value="Skin & Allergy Issues">🧴 Skin & Allergy Issues</option>
-                  <option value="Breathing Problems / Asthma">🫁 Breathing Problems / Asthma</option>
-                  <option value="Hostel Hygiene & Water Grievance">🚰 Hostel Hygiene & Water Grievance</option>
-                  <option value="Emergency Rescue Needed">🚨 Emergency Rescue Needed</option>
-                  <option value="Other Medical Concern">🩺 Other Medical Concern</option>
-                </select>
-              </div>
-
-              <div class="form-group">
-                <label for="compPriority">Urgency Priority *</label>
-                <select id="compPriority" name="priority" class="form-input" required>
-                  <option value="Normal">🟢 Normal (OPD Routine Care)</option>
-                  <option value="Urgent">🟠 Urgent (Immediate Clinic Check)</option>
-                  <option value="Critical">🔴 Critical (High Distress / SOS)</option>
-                </select>
-              </div>
-            </div>
-
-            <!-- Row 4: Exact Campus Location with GPS Assist -->
-            <div class="form-group">
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
-                <label for="compLocation" style="margin-bottom: 0;">Exact Campus Location *</label>
-                <button type="button" id="btnShareGps" class="btn-gps-chip" title="Detect and fill GPS coordinates">
-                  <span>📍 Auto-Detect GPS</span>
+                <button type="submit" class="btn-primary-action" id="submitComplaintBtn">
+                  Submit Health Complaint →
                 </button>
-              </div>
-              <input type="text" id="compLocation" name="location" class="form-input" placeholder="e.g. Hostel Block B Room 204 / Library 2nd Floor / E22 Room" required />
-              <input type="hidden" id="compGpsLink" name="gps_link" value="" />
-              <div id="gpsStatusNotice" class="gps-status-pill" style="display: none;"></div>
+              </form>
             </div>
 
-            <!-- Row 5: Detailed Description / Symptoms -->
-            <div class="form-group">
-              <label for="compDescription">Symptoms & Medical Details *</label>
-              <textarea id="compDescription" name="description" rows="3" class="form-input" placeholder="Describe symptoms, temperature, pain level, duration, or any ongoing medications..." required></textarea>
-            </div>
-
-            <!-- Submit Button with Spinner -->
-            <button type="submit" class="btn-primary-action" id="btnSubmitGrievance">
-              <span id="submitBtnSpinner" class="spinner" style="display: none;"></span>
-              <span id="submitBtnText">Submit Medical Grievance / Request</span>
-              <span>➔</span>
-            </button>
-
-          </form>
-
-          <!-- 24-Hour Active Records Section -->
-          <div class="portal-active-records-pane" style="margin-top: 1.85rem; border-top: 1px solid rgba(0, 102, 204, 0.12); padding-top: 1.25rem;">
-            
-            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.85rem;">
-              <div>
-                <h4 style="font-family: var(--font-heading); font-size: 1.05rem; font-weight: 700; color: var(--navy-deep);">
-                  📋 Recent Medical Complaints (Last 24 Hours)
+            <!-- Active Complaints History (24-Hour Retention Only) -->
+            <div>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                <h4 style="font-family: var(--font-heading); font-size: 1.2rem; color: var(--navy-deep);">
+                  📋 My Active Complaints (Last 24 Hours)
                 </h4>
                 <small style="color: var(--text-muted);">Complaints expire after 24h</small>
               </div>
